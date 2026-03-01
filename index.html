@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task_Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navigation">
+            <div class="nav-left">
+                <div class="logo">
+                    <h1>Task_Master</h1>
+                </div>
+
+            </div>
+
+            <div class="nav-right">
+                <div class="add-task-form">
+                    <h2>Add Task</h2>
+                    <!-- .inline-form -->
+                    <form action="#" method="post" class="inline-form">
+                        <input type="text" id="task-title" name="task-title" placeholder="Title" required>
+                        <input type="date" id="due-date" name="due-date" aria-label="Due date">
+                        <select id="priority" name="priority" aria-label="Priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <button type="submit" class="add-btn">Add</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <hr>
+    <div class="progress-wrap" aria-hidden="false">
+        <div class="progress-info">
+            <!-- #progress-text -->
+            <span id="progress-text">0 of 0 tasks completed</span>
+            <!-- #progress-percent -->
+            <span id="progress-percent">0%</span>
+        </div>
+        <!-- .progress-bar -->
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <!-- .progress-fill -->
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+    </div>
+<!-- .tasks-container-grid -->
+    <div class="tasks-container-grid">
+        <div class="task-card" style="--i:1" task-id="1">
+            <span class="priority-badge priority-high">High</span>
+            <h3>Task Title 1</h3>
+            <p>Task description goes here. This is a sample task.</p>
+            <p><strong>Due Date:</strong> 2024-07-01</p>
+            <div class="Actions" task-id="1">
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+                <input type="checkbox" name="taskToggle" id="taskToggle1">
+            </div>
+        </div>
+
+        <div class="task-card" style="--i:2" task-id="2">
+            <span class="priority-badge priority-medium">Medium</span>
+            <h3>Task Title 2</h3>
+            <p>Task description goes here. This is another sample task.</p>
+            <p><strong>Due Date:</strong> 2024-07-05</p>
+            <div class="Actions" task-id="2">
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+                <input type="checkbox" name="taskToggle" id="taskToggle2">
+            </div>
+        </div>
+
+        <!-- More task cards can be added here -->
+
+    </div>
+
+
+    <!-- edit modal -->
+     <!-- #modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <!-- #edit-form -->
+            <form id="edit-form">
+                <h2>Edit Task</h2>
+                <!-- #modal-title -->
+                <label>Title:<input type="text" id="modal-title" required></label>
+                <!-- #modal-desc     -->
+                <label>Description:<textarea id="modal-desc" rows="4"></textarea></label>
+                <!-- #modal-due -->
+                <label>Due Date:<input type="date" id="modal-due"></label>
+                <!-- #modal-priority -->
+                <label>Priority:
+                    <select id="modal-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </label>
+                <div class="modal-actions">
+                   
+                    <button type="submit" class="add-btn">Save</button>
+                   <!-- #modal-cancel -->
+                    <button type="button" id="modal-cancel" class="delete-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
